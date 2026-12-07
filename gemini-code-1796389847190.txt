@@ -1,0 +1,70 @@
+school-management-mern/
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── db.js                  # MongoDB connection setup
+│   │   ├── middleware/
+│   │   │   ├── authMiddleware.js      # Verifies JWT and attaches req.user
+│   │   │   └── roleMiddleware.js      # Enforces admin, teacher, and parent access
+│   │   ├── models/
+│   │   │   ├── User.js                # Admin, Teacher, Parent accounts & roles
+│   │   │   ├── Student.js             # Student profile + parentIds + audit refs
+│   │   │   ├── Attendance.js          # Daily attendance + unique student/date index
+│   │   │   └── Mark.js                # Exam & subject marks + unique index
+│   │   ├── controllers/
+│   │   │   ├── authController.js      # Login, logout, current profile
+│   │   │   ├── userController.js      # Admin user & role management
+│   │   │   ├── studentController.js   # Teacher/Admin student CRUD
+│   │   │   ├── attendanceController.js# Teacher mark/edit; Parent read-only view
+│   │   │   └── markController.js      # Teacher add/edit marks; Parent read-only view
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js          # /api/auth/*
+│   │   │   ├── userRoutes.js          # /api/users/* (Admin)
+│   │   │   ├── studentRoutes.js       # /api/students/* (Admin, Teacher)
+│   │   │   ├── attendanceRoutes.js    # /api/attendance/*
+│   │   │   └── markRoutes.js          # /api/marks/*
+│   │   ├── utils/
+│   │   │   └── generateToken.js       # JWT creation helper
+│   │   └── app.js                     # Express app, CORS, JSON parser, route mounting
+│   ├── server.js                      # Loads env vars and starts HTTP server
+│   ├── .env.example                   # PORT, MONGO_URI, JWT_SECRET template
+│   └── package.json
+│
+└── frontend/
+    ├── public/
+    ├── src/
+    │   ├── api/
+    │   │   ├── axiosClient.js         # Base Axios instance + auth token handling
+    │   │   ├── studentApi.js          # Student CRUD endpoints
+    │   │   ├── attendanceApi.js       # Attendance endpoints
+    │   │   └── markApi.js             # Marks endpoints
+    │   ├── context/
+    │   │   └── AuthContext.jsx        # Holds logged-in user, role, login/logout state
+    │   ├── components/
+    │   │   ├── ProtectedRoute.jsx     # Guards routes by login & allowed roles
+    │   │   ├── Navbar.jsx             # Role-aware top navigation bar
+    │   │   └── Sidebar.jsx            # Role-specific menu links
+    │   ├── pages/
+    │   │   ├── LoginPage.jsx          # Shared sign-in screen
+    │   │   ├── admin/
+    │   │   │   └── AdminDashboard.jsx # Manage users, roles, and school-wide data
+    │   │   ├── teacher/
+    │   │   │   ├── TeacherDashboard.jsx # Overview & assigned classes
+    │   │   │   ├── StudentsPage.jsx     # Add, edit, delete student records
+    │   │   │   ├── AttendancePage.jsx   # Mark and update daily attendance
+    │   │   │   └── MarksPage.jsx        # Enter and update exam marks
+    │   │   └── parent/
+    │   │       ├── ParentDashboard.jsx  # Child selector & progress summary
+    │   │       ├── ChildAttendance.jsx  # Read-only attendance history
+    │   │       └── ChildMarks.jsx       # Read-only exam & subject marks
+    │   ├── App.jsx                    # Route definitions for each role
+    │   └── main.jsx                   # React root + AuthContext provider
+    ├── .env.example                   # VITE_API_URL template
+    └── package.json
+
+
+
+    Role	Email	Password
+Admin	admin@school.com	Password@123
+Teacher	teacher@school.com	Password@123
+Parent	parent@school.com	Password@123
